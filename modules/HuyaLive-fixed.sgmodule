@@ -1,0 +1,39 @@
+#!name=虎牙直播
+#!desc=修改版：cdn.wup.huya.com 改用 REJECT 规则拦截，不再 MITM，避免证书 Pinning 导致 MitM Failed 刷屏。某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!author=奶思
+#!category=奶思的模块
+#!homepage=https://github.com/fmz200/wool_scripts
+#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Surge/module/split/partH/HuyaLive.sgmodule
+#!tg-channel=https://t.me/inaisi
+#!date=2026-12-06 20:51:00
+
+#############################################
+
+[Rule]
+
+# 开屏广告, REJECT
+DOMAIN,pp-cdnfile2pcdn.msstatic.com,REJECT
+DOMAIN,livewebbs2pcdn.msstatic.com,REJECT
+DOMAIN,huyafile.msstatic.com,REJECT
+DOMAIN,livewebbs2.msstatic.com,REJECT
+DOMAIN,business.msstatic.com,REJECT
+DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT
+DOMAIN-SUFFIX,3dm.huya.com,REJECT
+
+# 修改：cdn.wup.huya.com 做证书 Pinning，MITM 会失败并反复重试
+# 改为规则层直接 REJECT，不再走 MITM / URL Rewrite
+DOMAIN,cdn.wup.huya.com,REJECT
+
+[URL Rewrite]
+
+^https?:\/\/business\.msstatic\.com\/advertiser\/material - reject
+
+[Map Local]
+
+^https?:\/\/cdnfile1\.msstatic\.com\/cdnfile\/appad\/ data-type=tiny-gif status-code=200
+
+^https?://live-ads\.huya\.com/live/getAllEntrance.*$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+
+hostname = %APPEND% business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com
