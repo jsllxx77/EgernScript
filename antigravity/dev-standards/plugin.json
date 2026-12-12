@@ -1,0 +1,6 @@
+{
+  "name": "dev-standards",
+  "displayName": "全局开发规范",
+  "version": "1.0.0",
+  "description": "个人全局开发与架构规范：包含总纲与 Go、Rust、MyGO 桌面、Web 前端、界面设计、安全、性能、调试验证的按需触发规则。"
+}
